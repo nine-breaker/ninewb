@@ -1,0 +1,456 @@
+/* variables (other pages' stylesheets may use these) */
+:root {
+  --border-color: #444444;
+  --border-width: 1px;
+  --border-style: dotted;
+  --border: var(--border-width) var(--border-style) var(--border-color);
+}
+
+/* font */
+@font-face {
+  font-family: 'hi';
+  src: url('fonts/web437.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'hey';
+  src: url('fonts/Reactor7.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'sup';
+  src: url('fonts/redaction50.woff2') format('woff');
+  font-weight:lighter;
+}
+
+@font-face {
+  font-family: 'burger';
+  src: url('fonts/redaction50.woff2') format('woff');
+  font-weight:lighter;
+}
+/* base */
+* {
+  box-sizing: border-box;
+}
+
+html {
+cursor:url(/images/cur/04.png),auto;
+}
+
+a:hover{cursor:url(/images/cur/05.png),auto;
+}
+
+
+body {
+  background-attachment: fixed;
+  background-color: #000;
+  background-image: url(images/supp.png);
+  background-position: top left;
+  background-repeat: repeat-y;   /* tiles down the page */
+  background-size: auto 194px;   /* locked height, natural width */
+  color: #aaa;
+  font-family: 'hi', arial; /* ff7 'hey' size 14px, og 'hi' size 12px */
+  font-size: 12px;
+  margin: 0 0 0 30px;
+}
+
+::selection {
+  background-color: #00000075;
+  color: #ffffff;
+}
+
+/* text */
+a {
+  color: #fff;
+}
+
+h1 {
+  background: linear-gradient(0deg, #2d0510, #571821);
+  color: white;
+  font-size: 15px;
+  margin: 0;
+  text-align: center;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+red    { color: #43354e; }
+dagger { font-family: 'Times New Roman'; }
+imood  { font-size: 13px; }
+
+imood img {
+  max-height: 14px;
+}
+
+/* utilities */
+.u-flex-col     { display: flex; flex-direction: column; }
+.u-gap-sm       { gap: 5px; }
+.u-no-underline { text-decoration: none; }
+
+/* top bar */
+.tb {
+  width: calc(100% + 30px);
+  margin-left: -30px;
+  height: 18px;
+}
+
+/* page frame */
+.main {
+  width: 740px;
+  height: 900px;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  overflow: hidden;
+}
+
+.mid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 500px;
+  margin-left:85px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 100px;
+  margin-left: 10px;
+}
+
+/* sidebar */
+.sbl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  border-left: #000 dotted 2px;
+  margin-left: 10px;
+  padding-left: 8px;
+  z-index: 10;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 12px 0 0 2px;
+}
+
+nav a {
+  color: #000;
+  cursor: help;
+}
+
+/* top row + about */
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.about {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.pfp {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 6px;
+  border: 1px dotted #383838;
+  object-fit: cover;
+}
+
+.neko {
+  max-height: 45px;
+}
+
+/* now playing */
+.np {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: #fff;
+}
+
+/* tiny album cover */
+.alb {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  object-fit: cover;
+}
+
+/* play icon drawn with borders, so it doesn't need a font glyph. playing = play, .paused = two bars */
+.npstat {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin: 0 1px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid #fff;
+}
+
+.npstat.paused {
+  width: 7px;
+  height: 8px;
+  border: none;
+  background: linear-gradient(90deg, #676768 0 2px, transparent 2px 5px, #676768 5px 7px);
+}
+
+/* clipping window; the JS puts the title inside .np-text-inner */
+.np-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.np-text-inner {
+  display: inline-block;
+}
+
+/* the title (underlined like a link) */
+.np-copy {
+  display: inline-block;
+  text-decoration: underline;
+}
+
+/* added by the JS only when the title is too wide, together with a second copy of the title.
+   --np-shift (one title + gap) and --np-dur are set per title */
+.np-text-inner.scrolling {
+  animation: np-scroll var(--np-dur, 8s) linear infinite;
+}
+
+.np-text-inner.scrolling .np-copy {
+  margin-right: 1em; /* gap before the title repeats */
+}
+
+@keyframes np-scroll {
+  0%, 20% { transform: translateX(0); }
+  100%    { transform: translateX(var(--np-shift, 0px)); }
+}
+
+/* pause on hover */
+.np:hover .np-text-inner {
+  animation-play-state: paused;
+}
+
+/* reduced motion: plain ellipsis, the JS doesn't start the scroll */
+@media (prefers-reduced-motion: reduce) {
+  .np-text-inner {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .np-copy {
+    display: inline;
+  }
+}
+
+/* terminal */
+.term {
+  --term-w: 300px;
+  --term-h: 140px;
+/*  --term-img: url(images/os.png); */
+  --term-size: cover;   /* cover | contain | exact size */
+  --term-lines: 3;      /* output lines visible before scrolling */
+  --term-lh: 13px;      /* output line height */
+  flex: none;
+  width: var(--term-w);
+  --panel-h: 210px;
+  --panel-img: none;
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: var(--term-w);
+  height: 320px;
+  margin-top: 2px;
+  border: 1px dotted #202020;
+  z-index: 2;
+  opacity: 1;           
+  visibility: visible;  
+  transition: none; 
+}
+
+.panel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.panel iframe.swap {  
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel.open {
+    transition: none;
+  }
+}
+
+.heads {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: var(--term-w);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.term-ls {
+  flex: 1;
+  min-width: 0;
+  line-height: 13px;
+}
+
+.prompt {
+  color: #6d6d6d;
+}
+
+meows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+meow {
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+
+meow img {
+  display: block;
+  height: 20px;
+}
+
+.term-tips {
+  position: relative;
+  height: 13px;
+  color: #676768;
+}
+
+.term-tips > div {
+  position: absolute;
+  top: 0;
+  right: 0;
+  white-space: nowrap;
+}
+
+.term-screen {
+  position: relative;
+  border: 1px dotted #202020;
+  border-bottom: none;
+  width: var(--term-w);
+  height: var(--term-h);
+  background: #050505 var(--term-img) center / var(--term-size) no-repeat;
+}
+
+.term-output {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 5px;
+  max-height: calc(var(--term-lines) * var(--term-lh));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #686868 transparent;
+  line-height: var(--term-lh);
+  color: #c2e0c2;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.term-line {
+  min-height: var(--term-lh);
+  white-space: pre-wrap;
+}
+
+.term-input {
+  display: block;
+  width: var(--term-w);
+  padding: 3px 5px;
+  background: #000;
+  border: 1px dotted #202020;
+  border-top: none;
+  border-radius: 0;
+  color: #c2e0c2;
+  font: inherit;
+}
+
+.term-input::placeholder { color: #43354e; }
+.term-input:focus        { outline: none; background: #f8f8f810; }
+
+
+.nines {
+  position: relative;
+  height: var(--illus-h, 650px);
+}
+
+.nine {
+  position: absolute;
+  top: -30px;
+  left: -90px;
+  width: 390px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.diary {
+  --tail-x: 140px;
+  --tail-y: 295px;
+  position: absolute;
+  left: var(--tail-x);
+  top: var(--tail-y);
+}
+
+.diary img {
+  height: 20px;
+}
+
+
+#msch-info {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 4px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: #676768;
+  text-decoration: none;
+}
+
+mew {
+  color:#d8d4d4;
+  font-family: 'sup';
+  text-shadow: 0 0 4px #fff, 0 0  4px #fff, 0 0 10px #fff;
+}
+
+ff7 {
+  background: linear-gradient(180deg, #0000b0, #000080, #000050, #000020);
+  border: 0px solid #a0a0a0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #ffffff, inset 0 0 0 2px #404040;
+}

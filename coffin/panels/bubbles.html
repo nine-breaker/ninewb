@@ -7,16 +7,109 @@
     <link rel="icon" type="png" href="images/buttons/basilica.gif">
     <link href="panel.css" rel="stylesheet" type="text/css" media="all">
     <style>
-        body { margin: 0; }
-        img  { max-width: 100%; height: auto; }
+        body {background: url(/images/kabe-ami-bk.gif); font-family:'burger'; font-size:10px;}
+       
+        :root { --bar-h: 22px; }
+
+      html, body { height: 100%; margin: 0; }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;     
+      }
+
+      main {
+        flex: 1;
+        min-height: 0;       
+        overflow-y: auto;      
+      }
+
+      #desc {
+        flex: none;
+        padding: 4px 8px;
+        background: #000;
+        border-top: 1px solid #383838;
+        color: #aaa;
+      }
+
+      summary { list-style: none;}
+      summary::-webkit-details-marker { display: none; }
+
+      .root > summary {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        height: var(--bar-h);
+        padding: 2px 4px;
+        background: #000;
+        border-bottom: 1px dotted #383838;
+      }
+
+      .cat > summary {
+        position: sticky;
+        top: var(--bar-h);
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        padding: 1px 4px;
+        background:
+          var(--bg, none) center / cover #000;
+        border-bottom: 1px dotted #383838;
+      }
+
+      .cat > summary::after { content: "v"; }
+      .cat[open] > summary::after { content: "^"; }
+
+      /* thumbnails */
+      .grid { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; }
+      .grid a { display: block; width: 20px; height: 20px; border:none; }
+      .grid a:hover { border: 1px solid #fff; }
+      .grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     </style>
   </head>
   <body>
-    <img src="/images/hi.jpg">
-    <img src="/images/hi.jpg">
-    <img src="/images/hi.jpg">
-    
+
+    <main>
+      <details class="root" open>
+      <summary>illust (click2 expand)</summary>
+
+      <details class="cat" open>
+        <summary>2026</summary>
+        <div class="grid">
+          <a href="/art/2026/01.html" target="_blank" data-desc="test"><img src="/art/2026/01-thumb.png" alt=""></a>
+          <a href="/art/2026/02.html" target="_blank" data-desc="test2"><img src="/art/2026/02-thumb.png" alt=""></a>
+          <a href="/art/2026/02.html" target="_blank" data-desc="test2"><img src="/art/2026/02-thumb.png" alt=""></a>
+        </div>
+      </details>
+
+      <details class="cat">
+        <summary>2025</summary>
+        <div class="grid">
+          <!-- thumbnails -->
+        </div>
+      </details>
+
+      <details class="cat">
+        <summary>undated/old</summary>
+        <div class="grid">
+          <!-- thumbnails -->
+        </div>
+      </details>
+    </details>
+    </main>
+
+    <footer id="desc">-</footer>
+
+    <script>
+      const out = document.getElementById('desc');
+      const idle = out.textContent;
+      document.addEventListener('mouseover', e => {
+        const a = e.target.closest('[data-desc]');
+        out.textContent = a ? a.dataset.desc : idle;
+      });
+    </script>
     <script src="/js/imgs.js"></script>
   </body>
 </html>

@@ -6,15 +6,104 @@
     <title>O_O</title>
     <link rel="icon" type="png" href="images/buttons/basilica.gif">
     <link href="panel.css" rel="stylesheet" type="text/css" media="all">
+    <link href="/style.css" rel="stylesheet" type="text/css" media="all">
     <style>
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
         body {
-          background-image: url(/images/bgbat.gif);
+          background-color: black;
+          background: url(/images/niyne/zzzzzz.gif)  right / auto 100% no-repeat;
+        }
+
+        #datetime {
+          display: flex;
+          align-items: flex-start;
+          gap: 4px;
+          padding: 10px;
+        }
+
+        #datetime a {
+          flex: none;
+          line-height: 0;
+          margin-left: auto;
+        }
+
+        #datetime img {
+          opacity: 0.1;
+          transition: opacity 0.2s ease;
+        }
+
+        #datetime a:hover img {
+          opacity: 1;
+        }
+
+        #slots { position: absolute; inset: 0; }
+
+        .slot {
+          position: absolute;
+          left: var(--x);
+          top: var(--y);
+          display: block;
+          text-decoration:none;
+        }
+
+        .slot:hover {
+          border:1px dotted #a4af7a;
+        }
+
+        .edit .slot { outline: 1px solid red; }
+
+        meww {
+          color: #000;
+          font-family: 'sup';
+          text-shadow: 0 0 4px #d8e4a5, 0 0 4px #a4af7a, 0 0 10px #59865A;
+        }
+
+        .dialog {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 30px;
+          height: 56px;
+          overflow-y: auto;
+          margin: 0;
+          padding: 10px 14px;
+          background: linear-gradient(180deg, rgba(30, 28, 70, 0.479), rgba(14, 14, 44, 0.315));
+          color: #fff;
+          font-family: 'hey', 'Courier New', monospace;
+          font-size: 13px;
+          line-height: 1.4;
+          text-shadow: 1px 1px 0 #000;
+          z-index: 5;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
         }
     </style>
   </head>
   <body>
-    <a href="library.html"><img src="/images/buttons/cd.webp"></a>
 
+    <meww>
+      <div id="datetime">
+        <div id="stamp">
+          <div id="date"></div>
+          <div id="time"></div>
+        </div>
+        <a target="_blank" class="u-no-underline" href="https://moonphase.guide/"><img width="25" src="https://moonphase.guide/module/MZXBNcTB6WlRrV3ZIT2p3eWpyTFNtSkc5S3ExYVdDczZnc2MrS2pLNVBIQVdsU2ZVTUNwSWM3aFFyTDI4SUxSMlZsUWFlbnd6eDNNaEdZRVdwdHdZa0E9PQ.png"></a>
+      </div>
+    </meww>
+
+    <div class="dialog" id="dialog">
+      <a href="/coffin/panels/library.html">> library</a> - a collection of links
+      <br>> picture gallery - assorted images
+      <br>this page is still in progress :^)
+
+
+
+    <script src="/js/datetime.js"></script>
     <script src="/js/gen.js"></script>
   </body>
 </html>

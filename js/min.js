@@ -5,12 +5,13 @@
   const FADE  = 250;
 
   function show(src, title, height) {
-    if (height) panel.style.setProperty('--panel-h', height);
-    else panel.style.removeProperty('--panel-h');
-    if (frame.getAttribute('src') === src) return;
-    frame.classList.add('swap');                       // fade out
-    setTimeout(() => { frame.src = src; frame.title = title; }, FADE);
-  }
+  if (height) panel.style.setProperty('--panel-h', height);
+  else panel.style.removeProperty('--panel-h');
+  const url = new URL(src, location.href).href;
+  if (frame.src === url) return;
+  frame.classList.add('swap');
+  setTimeout(() => { frame.src = url; frame.title = title; }, FADE);
+}
 
   // fade back in
   frame.addEventListener('load', () => frame.classList.remove('swap'));
@@ -26,10 +27,9 @@
     const src = btn.dataset.panel || btn.getAttribute('href');
     if (!src) return;
     e.preventDefault();
-    const abs = new URL(src, location.href).pathname;
-    // clicking the active button again returns to home
-    if (frame.getAttribute('src') === abs) show(HOME, 'panel');
-    else show(abs, btn.dataset.title || btn.title || btn.textContent.trim() || 'panel', btn.dataset.height);
+    const url = new URL(src, location.href).href;
+    if (frame.src === url) show(HOME, 'panel');
+    else show(url, btn.dataset.title || btn.title || btn.textContent.trim() || 'panel', btn.dataset.height);
   });
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(HOME, 'panel'); });

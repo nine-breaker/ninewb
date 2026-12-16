@@ -4,6 +4,10 @@
   --border-width: 1px;
   --border-style: dotted;
   --border: var(--border-width) var(--border-style) var(--border-color);
+
+  /* layout */
+  --gutter: 146px;   /* space left of the first column */
+  --col-gap: 8px;
 }
 
 /* font */
@@ -24,26 +28,27 @@
 @font-face {
   font-family: 'sup';
   src: url('fonts/redaction50.woff2') format('woff');
-  font-weight:lighter;
+  font-weight: lighter;
 }
 
 @font-face {
   font-family: 'burger';
   src: url('fonts/redaction50.woff2') format('woff');
-  font-weight:lighter;
+  font-weight: lighter;
 }
+
 /* base */
 * {
   box-sizing: border-box;
 }
 
 html {
-cursor:url(/images/cur/04.png),auto;
+  cursor: url(/images/cur/04.png), auto;
 }
 
-a:hover{cursor:url(/images/cur/05.png),auto;
+a:hover {
+  cursor: url(/images/cur/05.png), auto;
 }
-
 
 body {
   background-attachment: fixed;
@@ -85,6 +90,31 @@ imood img {
   max-height: 14px;
 }
 
+desc {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+desc2 {
+  text-align:left;
+}
+
+mew {
+  color: #d8d4d4;
+  font-family: 'sup';
+  text-shadow: 0 0 4px #C8B0D5, 0 0 4px #65292C, 0 0 10px #59865A;
+}
+
+ff7 {
+  background: linear-gradient(180deg, #0000b0, #000080, #000050, #000020);
+  border: 0px solid #a0a0a0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #ffffff, inset 0 0 0 2px #404040;
+}
+
 /* utilities */
 .u-flex-col     { display: flex; flex-direction: column; }
 .u-gap-sm       { gap: 5px; }
@@ -95,36 +125,6 @@ imood img {
   width: calc(100% + 30px);
   margin-left: -30px;
   height: 18px;
-}
-
-/* page frame */
-.main {
-  width: 740px;
-  height: 900px;
-}
-
-.columns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  overflow: hidden;
-}
-
-.mid {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 500px;
-  margin-left:85px;
-}
-
-.right {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  max-width: 100px;
-  margin-left: 10px;
 }
 
 /* sidebar */
@@ -151,17 +151,43 @@ nav a {
   cursor: help;
 }
 
-/* top row + about */
-.top-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+/* ============================================================
+   page frame + columns
+   ============================================================ */
+.main {
+  width: 740px;
+  height: 900px;
 }
 
-.about {
-  flex: 1;
-  min-width: 0;
-  padding-top: 5px;
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--col-gap);
+  margin: 30px 0 0 var(--gutter);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+
+}
+
+.un {
+  width: 130px;
+}
+
+.abt {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+.neko {
+  position:absolute;
+  right: 8px;  
+  top: 23px;
 }
 
 .pfp {
@@ -173,143 +199,76 @@ nav a {
   object-fit: cover;
 }
 
-.neko {
-  max-height: 45px;
-}
-
-/* now playing */
-.np {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  color: #fff;
-}
-
-/* tiny album cover */
-.alb {
-  display: block;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  object-fit: cover;
-}
-
-/* play icon drawn with borders, so it doesn't need a font glyph. playing = play, .paused = two bars */
-.npstat {
-  flex: none;
-  width: 0;
-  height: 0;
-  margin: 0 1px;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 7px solid #fff;
-}
-
-.npstat.paused {
-  width: 7px;
-  height: 8px;
+.vids {
+  background-color: #c5c5c5;
   border: none;
-  background: linear-gradient(90deg, #676768 0 2px, transparent 2px 5px, #676768 5px 7px);
+  height: 40px;
+  width: 130px;
+  padding: 2px;
+  overflow-y: scroll;
+  font-size: 10px;
+  font-family: 'burger';
 }
 
-/* clipping window; the JS puts the title inside .np-text-inner */
-.np-text {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
+.vids a {
+  color:#000;
+  text-decoration: none;
+}
+.vids a:hover {
+  border: 1px dotted black;
 }
 
-.np-text-inner {
-  display: inline-block;
+.vids a:active {
+  color: #6ce0be !important;
 }
 
-/* the title (underlined like a link) */
-.np-copy {
-  display: inline-block;
-  text-decoration: underline;
+.nine {
+  width: 130px;
+  height: 185px;
+  margin: 5px 0 0 0;
 }
 
-/* added by the JS only when the title is too wide, together with a second copy of the title.
-   --np-shift (one title + gap) and --np-dur are set per title */
-.np-text-inner.scrolling {
-  animation: np-scroll var(--np-dur, 8s) linear infinite;
-}
-
-.np-text-inner.scrolling .np-copy {
-  margin-right: 1em; /* gap before the title repeats */
-}
-
-@keyframes np-scroll {
-  0%, 20% { transform: translateX(0); }
-  100%    { transform: translateX(var(--np-shift, 0px)); }
-}
-
-/* pause on hover */
-.np:hover .np-text-inner {
-  animation-play-state: paused;
-}
-
-/* reduced motion: plain ellipsis, the JS doesn't start the scroll */
-@media (prefers-reduced-motion: reduce) {
-  .np-text-inner {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .np-copy {
-    display: inline;
-  }
-}
-
-/* terminal */
-.term {
-  --term-w: 300px;
-  --term-h: 140px;
-/*  --term-img: url(images/os.png); */
-  --term-size: cover;   /* cover | contain | exact size */
-  --term-lines: 3;      /* output lines visible before scrolling */
-  --term-lh: 13px;      /* output line height */
-  flex: none;
-  width: var(--term-w);
-  --panel-h: 210px;
-  --panel-img: none;
-  position: relative;
-}
-
-.panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: var(--term-w);
-  height: 320px;
-  margin-top: 2px;
-  border: 1px dotted #202020;
-  z-index: 2;
-  opacity: 1;           
-  visibility: visible;  
-  transition: none; 
-}
-
-.panel iframe {
+.nine img {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
-  opacity: 1;
-  transition: opacity 0.25s ease;
+  object-fit: cover;
 }
 
-.panel iframe.swap {  
-  opacity: 0;
+.bubbles {
+  width: 130px;
+  height: 130px;
+  margin: 5px 0 0 0;
+  border: 1px solid #44444444;
+  overflow-y: scroll;
+  font-size: 11px;
+  font-family: 'hey';
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .panel,
-  .panel.open {
-    transition: none;
-  }
+.banners {
+  display: flex;
+  margin-top: 5px;
+}
+
+.side-slot {
+  width: 30px;
+  height: 75px;
+  flex: none;
+}
+
+.banners .u-flex-col {
+  width: 100px;
+}
+
+.banners img {
+  width: 100%;
+}
+
+.deux {
+  --term-w: 300px;
+  --term-h: 140px;
+  --term-img: none;
+  width: var(--term-w);
 }
 
 .heads {
@@ -360,6 +319,21 @@ meow img {
   white-space: nowrap;
 }
 
+/* bbfjdhbfhabd */
+.term-slot {
+  width: var(--term-w);
+  height: calc(var(--term-h) + 22px);
+  position: relative;
+}
+
+/* terminal */
+.term {
+  --term-size: cover;   /* cover | contain | exact size */
+  --term-lines: 3;      /* output lines visible before scrolling */
+  --term-lh: 13px;      /* output line height */
+  width: var(--term-w);
+}
+
 .term-screen {
   position: relative;
   border: 1px dotted #202020;
@@ -403,33 +377,44 @@ meow img {
 .term-input::placeholder { color: #43354e; }
 .term-input:focus        { outline: none; background: #f8f8f810; }
 
-
-.nines {
+/* p */
+.panel {
   position: relative;
-  height: var(--illus-h, 650px);
+  width: var(--term-w);
+  height: 320px;
+  flex: none;
+  border: 1px dotted #202020;
 }
 
-.nine {
-  position: absolute;
-  top: -30px;
-  left: -90px;
-  width: 390px;
-  z-index: 3;
-  pointer-events: none;
+.panel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 1;
+  transition: opacity 0.25s ease;
 }
 
+.panel iframe.swap {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel.open {
+    transition: none;
+  }
+}
+
+/* diary unused */
 .diary {
-  --tail-x: 140px;
-  --tail-y: 295px;
-  position: absolute;
-  left: var(--tail-x);
-  top: var(--tail-y);
+  position: relative;
+  align-self: flex-start;
 }
 
 .diary img {
   height: 20px;
 }
-
 
 #msch-info {
   position: absolute;
@@ -441,16 +426,88 @@ meow img {
   color: #676768;
   text-decoration: none;
 }
-
-mew {
-  color:#d8d4d4;
-  font-family: 'sup';
-  text-shadow: 0 0 4px #fff, 0 0  4px #fff, 0 0 10px #fff;
+.trois {
+  width: 100px;
 }
 
-ff7 {
-  background: linear-gradient(180deg, #0000b0, #000080, #000050, #000020);
-  border: 0px solid #a0a0a0;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #ffffff, inset 0 0 0 2px #404040;
+.col-right img {
+  display: block;
+  width: 100%;
+}
+
+/* RIP lastfm api */
+.np {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: #fff;
+}
+
+.alb {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  object-fit: cover;
+}
+
+.npstat {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin: 0 1px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid #fff;
+}
+
+.npstat.paused {
+  width: 7px;
+  height: 8px;
+  border: none;
+  background: linear-gradient(90deg, #676768 0 2px, transparent 2px 5px, #676768 5px 7px);
+}
+
+.np-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.np-text-inner {
+  display: inline-block;
+}
+
+.np-copy {
+  display: inline-block;
+  text-decoration: underline;
+}
+.np-text-inner.scrolling {
+  animation: np-scroll var(--np-dur, 8s) linear infinite;
+}
+
+.np-text-inner.scrolling .np-copy {
+  margin-right: 1em; 
+}
+
+@keyframes np-scroll {
+  0%, 20% { transform: translateX(0); }
+  100%    { transform: translateX(var(--np-shift, 0px)); }
+}
+
+/* pause on hover */
+.np:hover .np-text-inner {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-text-inner {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .np-copy {
+    display: inline;
+  }
 }
