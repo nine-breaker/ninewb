@@ -3,26 +3,25 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O_O</title>
-    <link rel="icon" type="png" href="images/buttons/basilica.gif">
     <link href="panel.css" rel="stylesheet" type="text/css" media="all">
     <style>
-        body {background: url(/images/kabe-ami-bk.gif); font-family:'burger'; font-size:10px;}
-       
-        :root { --bar-h: 22px; }
+      :root { --bar-h: 22px; --tile: 20px; }
 
       html, body { height: 100%; margin: 0; }
 
       body {
+        background: url(/images/kabe-ami-bk.gif);
+        font-family: 'burger';
+        font-size: 10px;
         display: flex;
         flex-direction: column;
-        overflow: hidden;     
+        overflow: hidden;
       }
 
       main {
         flex: 1;
-        min-height: 0;       
-        overflow-y: auto;      
+        min-height: 0;
+        overflow-y: auto;
       }
 
       #desc {
@@ -33,7 +32,7 @@
         color: #aaa;
       }
 
-      summary { list-style: none;}
+      summary { list-style: none; }
       summary::-webkit-details-marker { display: none; }
 
       .root > summary {
@@ -46,56 +45,32 @@
         border-bottom: 1px dotted #383838;
       }
 
-      .cat > summary {
-        position: sticky;
-        top: var(--bar-h);
-        z-index: 2;
-        display: flex;
-        justify-content: space-between;
-        padding: 1px 4px;
-        background:
-          var(--bg, none) center / cover #000;
-        border-bottom: 1px dotted #383838;
+      .wall { display: flex; flex-wrap: wrap; line-height: 0; }
+
+      .wall a { display: block; width: var(--tile); height: var(--tile); }
+
+      .wall img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #111;
       }
 
-      .cat > summary::after { content: "v"; }
-      .cat[open] > summary::after { content: "^"; }
-
-      /* thumbnails */
-      .grid { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; }
-      .grid a { display: block; width: 20px; height: 20px; border:none; }
-      .grid a:hover { border: 1px solid #fff; }
-      .grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
+      .wall a:hover { outline: 1px solid #fff; outline-offset: -1px; }
     </style>
   </head>
   <body>
 
     <main>
       <details class="root" open>
-      <summary>illust (click2 expand)</summary>
+        <summary>illust (click2 expand)</summary>
 
-      <details class="cat" open>
-        <summary>2026</summary>
-        <div class="grid">
-          <a href="https://files.catbox.moe/nbm73i.webp" target="_blank" data-desc="24-06"><img src="/images/thumbnails/hey.webp" alt=""></a>
-        </div>
+        <section class="wall">
+          <a href="https://files.catbox.moe/nbm73i.webp" target="_blank" rel="noopener" data-desc="24-06"><img src="/images/thumbnails/hey.webp" loading="lazy" decoding="async" alt=""></a>
+          <a href="https://files.catbox.moe/qpm7ta.webp" target="_blank" rel="noopener" data-desc="15-11"><img src="/images/thumbnails/bruh.webp" loading="lazy" decoding="async" alt=""></a>
+        </section>
       </details>
-
-      <details class="cat">
-        <summary>2025</summary>
-        <div class="grid">
-          <a href="https://files.catbox.moe/qpm7ta.webp" target="_blank" data-desc="15-11"><img src="/images/thumbnails/bruh.webp" alt=""></a>
-        </div>
-      </details>
-
-      <details class="cat">
-        <summary>undated/old</summary>
-        <div class="grid">
-          <!-- thumbnails -->
-        </div>
-      </details>
-    </details>
     </main>
 
     <footer id="desc">-</footer>
