@@ -289,6 +289,14 @@ nav a {
   color: #6d6d6d;
 }
 
+.prompt a {
+  color: #6d6d6d;
+  text-decoration: none;
+}
+.prompt a:hover {
+  color: #9f10ff;
+  text-decoration: none;
+}
 meows {
   display: flex;
   flex-wrap: wrap;
